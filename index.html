@@ -41,8 +41,14 @@
     .badge-route { background: #f3e8ff; color: #6b21a8; }
     .badge-custom { background: #ffedd5; color: #9a3412; }
     .custom-rate-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px; margin-top: 6px; }
-    .custom-rate-row { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
-    .custom-rate-row input { margin: 0; padding: 6px 8px; font-size: 12px; width: 120px; }
+    .route-edit-row { display: flex; gap: 6px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+    .route-edit-row select { margin: 0; padding: 5px 8px; font-size: 12px; flex: 1; min-width: 180px; }
+    .custom-item-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 5px 0; border-bottom: 1px dashed #fcd34d; font-size: 12px; flex-wrap: wrap; }
+    .custom-item-row:last-child { border-bottom: none; }
+    .custom-item-row input { margin: 0; padding: 5px 7px; font-size: 12px; width: 95px; }
+    .custom-add-row { display: flex; gap: 6px; margin-top: 6px; }
+    .custom-add-row input { margin: 0; padding: 7px 8px; font-size: 13px; }
+    .draft-custom-item { display: flex; justify-content: space-between; align-items: center; gap: 6px; background: #fff; border: 1px solid #fed7aa; border-radius: 6px; padding: 5px 8px; margin-top: 5px; font-size: 12px; }
     .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; z-index: 99; box-shadow: 0 -2px 10px rgba(0,0,0,.2); }
 
     .cust-card { border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 10px; overflow: hidden; background: #fff; }
@@ -214,9 +220,14 @@
       </div>
 
       <div class="custom-box">
-        <label style="font-size:12px; font-weight:800; color:#9a3412; display:block;">✍️ കാർട്ടിൽ ഇല്ലാത്ത / ടൈപ്പ് ചെയ്ത് വേണ്ട സാധനങ്ങൾ:</label>
-        <textarea id="cCustomItems" rows="3" placeholder="ഉദാ: 2 പാക്കറ്റ് സോപ്പ് പൊടി, 1 കൊതുകുവല, വലിയ ബക്കറ്റ് (വില പിന്നീട് പറയാം)"></textarea>
-        <div style="font-size:11px; color:#7c2d12; margin-top:4px;">കാർട്ടിൽ ഒന്നും ചേർത്തില്ലെങ്കിലും ഇവിടെ ടൈപ്പ് ചെയ്ത് ഓർഡർ നൽകാം.</div>
+        <label style="font-size:12px; font-weight:800; color:#9a3412; display:block;">✍️ കാർട്ടിൽ ഇല്ലാത്ത സാധനങ്ങൾ (ഓരോന്നായി ചേർക്കുക):</label>
+        <div class="custom-add-row">
+          <input id="cCustomName" placeholder="സാധനത്തിന്റെ പേര് (ഉദാ: കൊതുകുവല)" style="flex:1;" />
+          <input id="cCustomQty" placeholder="എണ്ണം / അളവ് (ഉദാ: 2)" style="width:95px;" />
+          <button type="button" class="btn btn-edit" onclick="addDraftCustomItem()" style="white-space:nowrap;">+ ചേർക്കുക</button>
+        </div>
+        <div id="draftCustomList" style="margin-top:6px;"></div>
+        <div style="font-size:11px; color:#7c2d12; margin-top:6px;">കാർട്ടിൽ ഒന്നും ചേർത്തില്ലെങ്കിലും ഇവിടെ ഓരോന്നായി ചേർത്ത് ഓർഡർ നൽകാം. വില അഡ്മിൻ പിന്നീട് ചേർത്ത് അറിയിക്കും.</div>
       </div>
 
       <div style="margin-top:10px;">
@@ -298,6 +309,7 @@
     state.settings = Object.assign({ waNum: "919876543210", adminPass: "1234", fbUrl: DEFAULT_FB }, state.settings || {});
 
     let cart = [];
+    let draftCustomItems = [];
     let isAdmin = false;
     let openCustKeys = {};
     let openLedgerKeys = {};
@@ -504,18 +516,52 @@
       `).join("") || "<p style='color:#64748b; font-size:13px;'>കാർട്ടിൽ സാധനങ്ങൾ ഇല്ല (താഴെ ടൈപ്പ് ചെയ്ത് ഓർഡർ നൽകാം).</p>";
     }
 
+    function addDraftCustomItem() {
+      const name = (cCustomName.value || "").trim();
+      const qty = (cCustomQty.value || "").trim() || "1";
+      if (!name) return alert("സാധനത്തിന്റെ പേര് നൽകുക.");
+      draftCustomItems.push({ id: Date.now() + Math.floor(Math.random() * 1000), name, qty, rate: 0 });
+      cCustomName.value = "";
+      cCustomQty.value = "";
+      renderDraftCustomItems();
+      cCustomName.focus();
+    }
+
+    function removeDraftCustomItem(idx) {
+      draftCustomItems.splice(idx, 1);
+      renderDraftCustomItems();
+    }
+
+    function renderDraftCustomItems() {
+      draftCustomList.innerHTML = draftCustomItems.map((it, idx) => `
+        <div class="draft-custom-item">
+          <div><b>${idx + 1}. ${escapeHtml(it.name)}</b> <span style="color:#64748b;">(${escapeHtml(it.qty)})</span></div>
+          <button type="button" class="btn btn-danger" style="padding:3px 7px; font-size:11px;" onclick="removeDraftCustomItem(${idx})">✕</button>
+        </div>
+      `).join("");
+    }
+
     function openCart(focusCustom = false) {
       renderRouteDropdowns();
       cartModal.classList.remove("hidden");
       updateCartUI();
-      if (focusCustom) setTimeout(() => cCustomItems.focus(), 80);
+      renderDraftCustomItems();
+      if (focusCustom) setTimeout(() => cCustomName.focus(), 80);
     }
     function closeCart() { cartModal.classList.add("hidden"); }
 
     async function placeOrder() {
-      const customItems = cCustomItems.value.trim();
-      if (cart.length === 0 && !customItems) {
-        return alert("കാർട്ടിൽ സാധനങ്ങൾ ചേർക്കുക അല്ലെങ്കിൽ വേണ്ട സാധനങ്ങൾ ടൈപ്പ് ചെയ്യുക.");
+      // If customer typed a name in input without clicking "+ ചേർക്കുക", include it automatically
+      const pendingName = (cCustomName.value || "").trim();
+      if (pendingName) {
+        const pendingQty = (cCustomQty.value || "").trim() || "1";
+        draftCustomItems.push({ id: Date.now(), name: pendingName, qty: pendingQty, rate: 0 });
+        cCustomName.value = "";
+        cCustomQty.value = "";
+      }
+
+      if (cart.length === 0 && draftCustomItems.length === 0) {
+        return alert("കാർട്ടിൽ സാധനങ്ങൾ ചേർക്കുക അല്ലെങ്കിൽ വേണ്ട സാധനങ്ങൾ ഓരോന്നായി ചേർക്കുക.");
       }
       const name = cName.value.trim();
       let phone = cPhone.value.replace(/\D/g, "");
@@ -526,6 +572,11 @@
       if (!name || phone.length < 10 || !addr) return alert("പേര്, WhatsApp നമ്പർ, സ്ഥലം എന്നിവ കൃത്യമായി നൽകുക.");
 
       const cartTotalAmt = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      const customItemsList = draftCustomItems.map(it => ({
+        name: it.name,
+        qty: it.qty,
+        rate: 0
+      }));
       const order = {
         id: Date.now(),
         customer: name,
@@ -533,7 +584,8 @@
         route,
         address: addr,
         items: cart.map(c => `${c.name} x${c.qty} (₹${c.price * c.qty})`),
-        customItems,
+        customItemsList,
+        customItems: "",
         customRate: 0,
         total: cartTotalAmt,
         finalTotal: cartTotalAmt,
@@ -545,7 +597,9 @@
       await saveState(true);
 
       cart = [];
-      cCustomItems.value = cName.value = cPhone.value = cAddr.value = cRoute.value = "";
+      draftCustomItems = [];
+      cCustomName.value = cCustomQty.value = cName.value = cPhone.value = cAddr.value = cRoute.value = "";
+      renderDraftCustomItems();
       closeCart();
       updateCartUI();
       alert("നിങ്ങളുടെ ഓർഡർ വിജയകരമായി സേവ് ചെയ്തു!");
@@ -616,24 +670,35 @@
       }
     }
 
+    function getCustomTotal(o) {
+      if (Array.isArray(o.customItemsList) && o.customItemsList.length > 0) {
+        return o.customItemsList.reduce((s, it) => s + Number(it.rate || 0), 0);
+      }
+      return Number(o.customRate || 0);
+    }
+
     function getOrderFinalTotal(o) {
-      const cartAmt = Number(o.total || 0);
-      const customAmt = Number(o.customRate || 0);
-      return cartAmt + customAmt;
+      return Number(o.total || 0) + getCustomTotal(o);
     }
 
     function buildOrderMessage(o) {
       const parts = [];
-      if (o.items && o.items.length) parts.push(`സാധനങ്ങൾ: ${o.items.join(", ")}`);
-      if (o.customItems) {
-        const rateTxt = Number(o.customRate || 0) > 0 ? ` — റേറ്റ്: ₹${Number(o.customRate)}` : "";
+      if (o.items && o.items.length) parts.push(`കാർട്ട് സാധനങ്ങൾ:\n${o.items.map(i => "• " + i).join("\n")}`);
+      if (Array.isArray(o.customItemsList) && o.customItemsList.length > 0) {
+        const cLines = o.customItemsList.map(it => {
+          const r = Number(it.rate || 0);
+          return `• ${it.name} (${it.qty}) — ${r > 0 ? "₹" + r : "റേറ്റ് പിന്നീട്"}`;
+        }).join("\n");
+        parts.push(`ടൈപ്പ് ചെയ്ത സാധനങ്ങൾ:\n${cLines}`);
+      } else if (o.customItems) {
+        const rateTxt = Number(o.customRate || 0) > 0 ? ` — ₹${Number(o.customRate)}` : "";
         parts.push(`ടൈപ്പ് ചെയ്തവ: ${o.customItems}${rateTxt}`);
       }
-      const itemsLine = parts.join("\n") || "സാധനങ്ങൾ: -";
-      const routeLine = o.route ? `\nറൂട്ട്: ${o.route}` : "";
+      const itemsLine = parts.join("\n\n") || "സാധനങ്ങൾ: -";
+      const routeLine = o.route ? `\n🚚 ഡെലിവറി / റൂട്ട്: ${o.route} ദിവസം വരും.` : "";
       const finalAmt = getOrderFinalTotal(o);
       const totalLine = finalAmt > 0 ? `\nആകെ തുക: ₹${finalAmt}` : "\nതുക: പിന്നീട് അറിയിക്കാം";
-      return `നമസ്കാരം ${o.customer}, ഓട്ടോക്കാരൻ വഴി നൽകിയ ഓർഡർ ഞങ്ങൾ സ്വീകരിച്ചിട്ടുണ്ട്.\n${itemsLine}${totalLine}${routeLine}\nസ്ഥലം: ${o.address}`;
+      return `നമസ്കാരം ${o.customer}, ഓട്ടോക്കാരൻ വഴി നൽകിയ ഓർഡർ ഞങ്ങൾ സ്വീകരിച്ചിട്ടുണ്ട്.\n\n${itemsLine}\n${totalLine}${routeLine}\nസ്ഥലം: ${o.address}`;
     }
 
     async function copyOrderMessage(id) {
@@ -648,17 +713,29 @@
       }
     }
 
+    function syncCustomRatesFromDOM(o) {
+      if (Array.isArray(o.customItemsList) && o.customItemsList.length > 0) {
+        o.customItemsList.forEach((it, idx) => {
+          const inp = document.getElementById(`cr_${o.id}_${idx}`);
+          if (inp) {
+            const val = Number(inp.value);
+            if (!Number.isNaN(val) && val >= 0) it.rate = val;
+          }
+        });
+      } else {
+        const inp = document.getElementById("customRate_" + o.id);
+        if (inp) {
+          const val = Number(inp.value);
+          if (!Number.isNaN(val) && val >= 0) o.customRate = val;
+        }
+      }
+      o.finalTotal = getOrderFinalTotal(o);
+    }
+
     async function acceptAndWhatsApp(id) {
       const o = state.orders.find(x => x.id === id);
       if (!o) return;
-      const inp = document.getElementById("customRate_" + id);
-      if (inp) {
-        const val = Number(inp.value);
-        if (!Number.isNaN(val) && val >= 0) {
-          o.customRate = val;
-          o.finalTotal = getOrderFinalTotal(o);
-        }
-      }
+      syncCustomRatesFromDOM(o);
       o.status = "Accepted";
       await saveState(true);
       sendWhatsAppMessage(o.phone, buildOrderMessage(o));
@@ -671,17 +748,19 @@
       await saveState(true);
     }
 
-    async function saveCustomRate(id) {
+    async function saveCustomRates(id) {
       const o = state.orders.find(x => x.id === id);
       if (!o) return;
-      const inp = document.getElementById("customRate_" + id);
-      if (!inp) return;
-      const val = Number(inp.value);
-      if (Number.isNaN(val) || val < 0) return alert("ശരിയായ റേറ്റ് നൽകുക.");
-      o.customRate = val;
-      o.finalTotal = getOrderFinalTotal(o);
+      syncCustomRatesFromDOM(o);
       await saveState(true);
-      alert("ടൈപ്പ് ചെയ്ത സാധനത്തിന്റെ റേറ്റ് സേവ് ചെയ്തു!");
+      alert("എല്ലാ റേറ്റുകളും സേവ് ചെയ്തു!");
+    }
+
+    async function updateOrderRoute(id, newRoute) {
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      o.route = newRoute || "";
+      await saveState(true);
     }
 
     async function deleteOrder(id) {
@@ -851,26 +930,52 @@
                   <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
                     <span style="font-size:11px; color:#64748b;">${escapeHtml(o.date)}</span>
                     <div class="row" style="margin:0;">
-                      ${o.customItems ? `<span class="badge badge-custom">Custom Typed</span>` : ""}
+                      ${(Array.isArray(o.customItemsList) && o.customItemsList.length) || o.customItems ? `<span class="badge badge-custom">Custom Typed</span>` : ""}
                       ${o.route ? `<span class="badge badge-route">${escapeHtml(o.route)}</span>` : ""}
                       ${o.delivered ? `<span class="badge badge-del">Delivered</span>` : ""}
                       <span class="badge ${o.status === 'Accepted' ? 'badge-accepted' : 'badge-pending'}">${escapeHtml(o.status)}</span>
                     </div>
                   </div>
+                  <div class="route-edit-row">
+                    <span style="font-size:11px; font-weight:700; color:#6b21a8;">🗺️ റൂട്ട് മാറ്റുക:</span>
+                    <select onchange="updateOrderRoute(${Number(o.id)}, this.value)">
+                      <option value="">റൂട്ട് സെറ്റ് ചെയ്തിട്ടില്ല</option>
+                      ${state.routes.map(r => {
+                    const lbl = getRouteLabel(r);
+                    return `<option value="${escapeHtml(lbl)}" ${o.route === lbl ? 'selected' : ''}>${escapeHtml(lbl)}</option>`;
+                  }).join("")}
+                    </select>
+                  </div>
                   ${(o.items && o.items.length) ? `<div style="font-size:12px; margin:4px 0;"><b>കാർട്ട്:</b> ${escapeHtml(o.items.join(", "))}</div>` : ""}
-                  ${o.customItems ? `
+                  ${(Array.isArray(o.customItemsList) && o.customItemsList.length) ? `
                     <div class="custom-rate-box">
-                      <div style="font-size:12px; color:#9a3412;"><b>✍️ ടൈപ്പ് ചെയ്തവ:</b> ${escapeHtml(o.customItems)}</div>
-                      <div class="custom-rate-row">
-                        <span style="font-size:11px; font-weight:700; color:#78350f;">റേറ്റ് (₹):</span>
-                        <input id="customRate_${Number(o.id)}" type="number" min="0" step="any" value="${Number(o.customRate || 0)}" placeholder="0" />
-                        <button class="btn btn-edit" onclick="saveCustomRate(${Number(o.id)})">💾 റേറ്റ് സേവ്</button>
+                      <div style="font-size:11px; font-weight:800; color:#9a3412; margin-bottom:4px;">✍️ ടൈപ്പ് ചെയ്ത സാധനങ്ങൾ (ഓരോന്നിനും റേറ്റ് നൽകുക):</div>
+                      ${o.customItemsList.map((it, idx) => `
+                        <div class="custom-item-row">
+                          <div style="flex:1; min-width:120px;"><b>${idx + 1}. ${escapeHtml(it.name)}</b> <span style="color:#64748b;">(${escapeHtml(it.qty)})</span></div>
+                          <div style="display:flex; align-items:center; gap:4px;">
+                            <span style="font-size:11px; font-weight:700; color:#78350f;">₹</span>
+                            <input id="cr_${Number(o.id)}_${idx}" type="number" min="0" step="any" value="${Number(it.rate || 0)}" placeholder="റേറ്റ്" />
+                          </div>
+                        </div>
+                      `).join("")}
+                      <div class="row" style="justify-content:flex-end; margin-top:6px;">
+                        <button class="btn btn-edit" onclick="saveCustomRates(${Number(o.id)})">💾 എല്ലാ റേറ്റും സേവ്</button>
                       </div>
                     </div>
-                  ` : ""}
+                  ` : (o.customItems ? `
+                    <div class="custom-rate-box">
+                      <div style="font-size:12px; color:#9a3412;"><b>✍️ ടൈപ്പ് ചെയ്തവ:</b> ${escapeHtml(o.customItems)}</div>
+                      <div class="custom-item-row" style="border:none;">
+                        <span style="font-size:11px; font-weight:700; color:#78350f;">റേറ്റ് (₹):</span>
+                        <input id="customRate_${Number(o.id)}" type="number" min="0" step="any" value="${Number(o.customRate || 0)}" placeholder="0" />
+                        <button class="btn btn-edit" onclick="saveCustomRates(${Number(o.id)})">💾 റേറ്റ് സേവ്</button>
+                      </div>
+                    </div>
+                  ` : "")}
                   <div style="font-weight:700; font-size:13px; color:var(--primary); margin:6px 0;">
                     കാർട്ട്: ₹${Number(o.total || 0)}
-                    ${o.customItems ? ` + ടൈപ്പ് ചെയ്തവ: ₹${Number(o.customRate || 0)} = <b>ആകെ: ₹${getOrderFinalTotal(o)}</b>` : ""}
+                    ${((Array.isArray(o.customItemsList) && o.customItemsList.length) || o.customItems) ? ` + ടൈപ്പ് ചെയ്തവ: ₹${getCustomTotal(o)} = <b>ആകെ: ₹${getOrderFinalTotal(o)}</b>` : ""}
                   </div>
                   <div class="row">
                     <button class="btn btn-wa" onclick="acceptAndWhatsApp(${Number(o.id)})">✅ WA Business</button>
