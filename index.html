@@ -7,7 +7,7 @@
   <style>
     :root { --primary: #0f766e; --dark: #0f172a; --bg: #f1f5f9; --card: #ffffff; --border: #e2e8f0; }
     * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: var(--bg); color: var(--dark); padding-bottom: 80px; }
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: var(--bg); color: var(--dark); padding-bottom: 84px; }
     header { background: var(--primary); color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
     .brand { font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 6px; }
     .nav-btns { display: flex; gap: 6px; }
@@ -17,41 +17,50 @@
     .btn-danger { background: #dc2626; }
     .btn-wa { background: #16a34a; }
     .btn-edit { background: #d97706; }
+    .btn-info { background: #0284c7; }
     .wrap { max-width: 960px; margin: auto; padding: 10px; display: grid; gap: 12px; }
     .card { background: var(--card); border-radius: 10px; padding: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.06); border: 1px solid var(--border); }
-    
-    /* Compact Product Grid - Many items visible on mobile */
+
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    @media (min-width: 600px) { .grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; } }
-    
+    @media (min-width: 600px) { .grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; } }
+
     .prod { border: 1px solid var(--border); border-radius: 8px; padding: 5px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
-    .prod img { width: 100%; height: 75px; object-fit: cover; border-radius: 6px; background: #e2e8f0; }
-    .prod-title { font-weight: 700; font-size: 11px; margin: 4px 0 2px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .prod img { width: 100%; height: 78px; object-fit: cover; border-radius: 6px; background: #e2e8f0; }
+    .prod-title { font-weight: 700; font-size: 11px; margin: 4px 0 2px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .prod-price { color: var(--primary); font-weight: 800; font-size: 12px; margin-bottom: 4px; }
     .prod .btn { padding: 5px 4px; font-size: 11px; width: 100%; justify-content: center; }
     .prod-actions { display: flex; gap: 4px; margin-top: 4px; }
-    
-    input, textarea, select { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; margin-top: 6px; }
+
+    input, textarea, select { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 13px; margin-top: 6px; background: #fff; }
     .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
     .hidden { display: none !important; }
-    .badge { font-size: 10px; padding: 2px 6px; border-radius: 999px; font-weight: 700; }
+    .badge { font-size: 10px; padding: 2px 6px; border-radius: 999px; font-weight: 700; display: inline-block; }
     .badge-pending { background: #fef3c7; color: #92400e; }
     .badge-accepted { background: #dcfce7; color: #166534; }
+    .badge-del { background: #e0f2fe; color: #075985; }
+    .badge-route { background: #f3e8ff; color: #6b21a8; }
+    .badge-custom { background: #ffedd5; color: #9a3412; }
     .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; color: #fff; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; z-index: 99; box-shadow: 0 -2px 10px rgba(0,0,0,.2); }
-    
-    /* Customer Accordion Cards in Admin */
+
     .cust-card { border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 10px; overflow: hidden; background: #fff; }
-    .cust-header { background: #f8fafc; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; border-bottom: 1px solid #e2e8f0; }
+    .cust-header { background: #f8fafc; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; border-bottom: 1px solid #e2e8f0; gap: 8px; }
     .cust-body { padding: 10px 12px; }
     .order-item { border-bottom: 1px solid var(--border); padding: 8px 0; }
     .order-item:last-child { border-bottom: none; }
-    
-    .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
-    .tab { flex: 1; text-align: center; padding: 8px 4px; background: #e2e8f0; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
+
+    .tabs { display: flex; gap: 4px; margin-bottom: 10px; overflow-x: auto; padding-bottom: 2px; }
+    .tab { flex: 1; min-width: 72px; text-align: center; padding: 8px 4px; background: #e2e8f0; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 11px; white-space: nowrap; }
     .tab.active { background: var(--primary); color: #fff; }
     .note { font-size: 12px; color: #475569; background: #f8fafc; padding: 8px 10px; border-radius: 8px; border-left: 3px solid var(--primary); }
+    .custom-box { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 10px; margin-top: 8px; }
+    .sync-status { font-size: 11px; color: #475569; margin-top: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .stat { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 8px; text-align: center; }
+    .stat .lbl { font-size: 10px; color: #64748b; font-weight: 600; }
+    .stat .val { font-size: 15px; font-weight: 800; margin-top: 2px; }
+    .route-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; margin-top: 6px; background: #fff; gap: 8px; }
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
-    .modal { background: #fff; border-radius: 12px; padding: 16px; width: 100%; max-width: 400px; max-height: 90vh; overflow-y: auto; }
+    .modal { background: #fff; border-radius: 12px; padding: 16px; width: 100%; max-width: 420px; max-height: 90vh; overflow-y: auto; }
   </style>
 </head>
 <body>
@@ -69,7 +78,14 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
           <h3 style="margin:0; font-size:15px;">സാധനങ്ങൾ</h3>
-          <input id="searchBox" placeholder="സാധനം തിരയുക..." style="max-width:170px; margin:0; padding:6px 8px;" oninput="renderCatalog()" />
+          <div class="row" style="margin:0;">
+            <input id="searchBox" placeholder="സാധനം തിരയുക..." style="max-width:170px; margin:0; padding:6px 8px;" oninput="renderCatalog()" />
+            <button class="btn btn-edit" style="padding:6px 8px;" onclick="openCart(true)">✍️ ടൈപ്പ് ചെയ്ത് ഓർഡർ</button>
+          </div>
+        </div>
+        <div class="sync-status">
+          <span id="shopSyncText">ക്ലൗഡ് വിവരങ്ങൾ പരിശോധിക്കുന്നു...</span>
+          <button class="btn btn-dark" style="padding:4px 8px; font-size:11px;" onclick="loadRemote(true)">🔄 Refresh</button>
         </div>
         <div id="catalog" class="grid" style="margin-top:10px;"></div>
       </div>
@@ -80,45 +96,94 @@
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <h3 style="margin:0; font-size:16px;">🔐 അഡ്മിൻ പാനൽ</h3>
-          <button class="btn btn-danger" onclick="logoutAdmin()">ലോഗ് ഔട്ട്</button>
+          <div class="row" style="margin:0;">
+            <button class="btn btn-dark" onclick="loadRemote(true)">🔄 Sync</button>
+            <button class="btn btn-danger" onclick="logoutAdmin()">ലോഗ് ഔട്ട്</button>
+          </div>
         </div>
         <div class="tabs" style="margin-top:10px;">
           <div class="tab active" id="tProducts" onclick="switchAdminTab('products')">➕ സാധനങ്ങൾ</div>
-          <div class="tab" id="tOrders" onclick="switchAdminTab('orders')">👥 കസ്റ്റമർ ഓർഡറുകൾ (<span id="orderCount">0</span>)</div>
+          <div class="tab" id="tOrders" onclick="switchAdminTab('orders')">👥 ഓർഡറുകൾ (<span id="orderCount">0</span>)</div>
+          <div class="tab" id="tLedger" onclick="switchAdminTab('ledger')">📒 ലെഡ്ജർ</div>
+          <div class="tab" id="tRoutes" onclick="switchAdminTab('routes')">🗺️ റൂട്ട്</div>
           <div class="tab" id="tSettings" onclick="switchAdminTab('settings')">⚙️ സെറ്റിംഗ്സ്</div>
         </div>
 
-        <!-- Tab: Products -->
+        <!-- TAB: PRODUCTS -->
         <div id="adminProducts">
-          <div class="note">ഒന്നിലധികം ചിത്രങ്ങൾ ഒരുമിച്ച് അപ്‌ലോഡ് ചെയ്യാം. താഴെയുള്ള സാധനങ്ങളിൽ <b>Edit</b> അമർത്തി പേരും വിലയും എപ്പോൾ വേണമെങ്കിലും മാറ്റാം.</div>
+          <div class="note">ഒന്നിലധികം ചിത്രങ്ങൾ ഒരുമിച്ച് അപ്‌ലോഡ് ചെയ്യാം. താഴെയുള്ള സാധനങ്ങളിൽ <b>Edit</b> അമർത്തി പേരും വിലയും മാറ്റാം.</div>
           <div style="margin-top:8px;">
             <input id="pName" placeholder="സാധനത്തിന്റെ പേര് (ഉദാ: സോപ്പ് പൊടി)" />
-            <input id="pPrice" type="number" placeholder="വില (₹)" />
+            <input id="pPrice" type="number" min="0" step="any" placeholder="വില (₹)" />
             <input id="pImg" type="file" accept="image/*" multiple />
             <button class="btn" style="width:100%; margin-top:8px; justify-content:center; padding:9px;" onclick="addProduct()">സാധനം ചേർക്കുക</button>
           </div>
           <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
-          <h4 style="margin:0 0 8px 0; font-size:14px;">ചേർത്ത സാധനങ്ങൾ (ചെറിയ കാർഡുകൾ)</h4>
+          <h4 style="margin:0 0 8px 0; font-size:14px;">ചേർത്ത സാധനങ്ങൾ</h4>
           <div id="adminProdList" class="grid"></div>
         </div>
 
-        <!-- Tab: Customer-wise Grouped Orders -->
+        <!-- TAB: ORDERS -->
         <div id="adminOrders" class="hidden">
+          <div class="row" style="margin-top:0; margin-bottom:10px;">
+            <select id="orderRouteFilter" style="margin:0; flex:1;" onchange="renderAdminOrders()">
+              <option value="">എല്ലാ റൂട്ടുകളും / ഏരിയകളും</option>
+            </select>
+          </div>
           <div id="ordersList"></div>
         </div>
 
-        <!-- Tab: Settings -->
+        <!-- TAB: CUSTOMER BALANCE LEDGER -->
+        <div id="adminLedger" class="hidden">
+          <div class="summary-grid">
+            <div class="stat">
+              <div class="lbl">ആകെ വിൽപ്പന</div>
+              <div class="val" style="color:var(--dark);">₹<span id="lgTotalSales">0</span></div>
+            </div>
+            <div class="stat">
+              <div class="lbl">കിട്ടിയ തുക</div>
+              <div class="val" style="color:#16a34a;">₹<span id="lgTotalPaid">0</span></div>
+            </div>
+            <div class="stat">
+              <div class="lbl">ബാക്കി വരാൻ</div>
+              <div class="val" style="color:#dc2626;">₹<span id="lgTotalBalance">0</span></div>
+            </div>
+          </div>
+          <input id="ledgerSearch" placeholder="കസ്റ്റമർ പേര് / നമ്പർ / ഏരിയ തിരയുക..." style="margin-top:0; margin-bottom:10px;" oninput="renderLedger()" />
+          <div id="ledgerList"></div>
+        </div>
+
+        <!-- TAB: BUSINESS ROUTES -->
+        <div id="adminRoutes" class="hidden">
+          <div class="note">ഡെലിവറി ദിവസവും ഏരിയയും ഇവിടെ ചേർക്കുക. ഈ ലിസ്റ്റ് കസ്റ്റമർ ഓർഡർ ഫോമിലും ഓർഡർ ഫിൽറ്ററിലും കാണിക്കും.</div>
+          <div style="margin-top:8px;">
+            <select id="rDay">
+              <option value="തിങ്കൾ">തിങ്കൾ (Monday)</option>
+              <option value="ചൊവ്വ">ചൊവ്വ (Tuesday)</option>
+              <option value="ബുധൻ">ബുധൻ (Wednesday)</option>
+              <option value="വ്യാഴം">വ്യാഴം (Thursday)</option>
+              <option value="വെള്ളി">വെള്ളി (Friday)</option>
+              <option value="ശനി">ശനി (Saturday)</option>
+              <option value="ഞായർ">ഞായർ (Sunday)</option>
+            </select>
+            <input id="rArea" placeholder="ഏരിയ / സ്ഥലങ്ങളുടെ പേര് (ഉദാ: നടുവട്ടം, എടപ്പാൾ)" />
+            <input id="rNote" placeholder="കുറിപ്പ് (ഉദാ: ആഴ്ചതോറും / 2 ആഴ്ചയിലൊരിക്കൽ, സമയം)" />
+            <button class="btn" style="width:100%; margin-top:8px; justify-content:center; padding:9px;" onclick="addRoute()">+ റൂട്ട് ചേർക്കുക</button>
+          </div>
+          <hr style="border:none; border-top:1px solid var(--border); margin:14px 0;">
+          <h4 style="margin:0 0 6px 0; font-size:14px;">സേവ് ചെയ്ത റൂട്ടുകൾ</h4>
+          <div id="routesList"></div>
+        </div>
+
+        <!-- TAB: SETTINGS -->
         <div id="adminSettings" class="hidden">
           <label style="font-size:12px; font-weight:700;">നിങ്ങളുടെ WhatsApp Business നമ്പർ (91 ചേർത്ത്):</label>
           <input id="setWaNum" placeholder="ഉദാ: 919876543210" />
           <label style="font-size:12px; font-weight:700; display:block; margin-top:10px;">പുതിയ അഡ്മിൻ പാസ്‌വേഡ്:</label>
           <input id="setAdminPass" type="password" placeholder="പുതിയ പാസ്‌വേഡ് (മാറ്റണമെങ്കിൽ മാത്രം)" />
+          <label style="font-size:12px; font-weight:700; display:block; margin-top:10px;">Firebase Cloud Sync URL:</label>
+          <input id="setFbUrl" placeholder="https://your-project-default-rtdb.firebaseio.com" />
           <button class="btn" style="width:100%; margin-top:10px; justify-content:center; padding:9px;" onclick="saveSettings()">സേവ് ചെയ്യുക</button>
-          <div class="note" style="margin-top:12px;">
-            <b>Firebase Cloud Sync URL:</b><br>
-            <input id="setFbUrl" placeholder="https://your-project-default-rtdb.firebaseio.com" />
-            <button class="btn btn-dark" style="width:100%; margin-top:8px; justify-content:center; padding:9px;" onclick="saveSettings()">Firebase URL സേവ് ചെയ്യുക</button>
-          </div>
         </div>
       </div>
     </div>
@@ -137,18 +202,45 @@
   <div id="cartModal" class="modal-bg hidden">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3 style="margin:0; font-size:16px;">🛒 നിങ്ങളുടെ കാർട്ട്</h3>
+        <h3 style="margin:0; font-size:16px;">🛒 നിങ്ങളുടെ കാർട്ട് & ഓർഡർ</h3>
         <button class="btn btn-dark" onclick="closeCart()">✕</button>
       </div>
       <div id="cartItemsList" style="margin:10px 0;"></div>
       <div style="font-weight:800; font-size:15px; border-top:1px solid var(--border); padding-top:8px;">
-        ആകെ തുക: ₹<span id="cartTotal">0</span>
+        കാർട്ട് തുക: ₹<span id="cartTotal">0</span>
       </div>
+
+      <div class="custom-box">
+        <label style="font-size:12px; font-weight:800; color:#9a3412; display:block;">✍️ കാർട്ടിൽ ഇല്ലാത്ത / ടൈപ്പ് ചെയ്ത് വേണ്ട സാധനങ്ങൾ:</label>
+        <textarea id="cCustomItems" rows="3" placeholder="ഉദാ: 2 പാക്കറ്റ് സോപ്പ് പൊടി, 1 കൊതുകുവല, വലിയ ബക്കറ്റ് (വില പിന്നീട് പറയാം)"></textarea>
+        <div style="font-size:11px; color:#7c2d12; margin-top:4px;">കാർട്ടിൽ ഒന്നും ചേർത്തില്ലെങ്കിലും ഇവിടെ ടൈപ്പ് ചെയ്ത് ഓർഡർ നൽകാം.</div>
+      </div>
+
       <div style="margin-top:10px;">
         <input id="cName" placeholder="നിങ്ങളുടെ പേര് *" />
         <input id="cPhone" type="tel" placeholder="WhatsApp നമ്പർ (ഉദാ: 9876543210) *" />
+        <select id="cRoute">
+          <option value="">റൂട്ട് / ദിവസം തിരഞ്ഞെടുക്കുക (ഓപ്ഷണൽ)</option>
+        </select>
         <textarea id="cAddr" rows="2" placeholder="സ്ഥലം / വിലാസം *"></textarea>
         <button class="btn btn-wa" style="width:100%; margin-top:10px; justify-content:center; padding:10px;" onclick="placeOrder()">✅ ഓർഡർ നൽകുക</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT MODAL (LEDGER) -->
+  <div id="payModal" class="modal-bg hidden">
+    <div class="modal">
+      <h3 style="margin-top:0; font-size:16px;">💰 പണം വരവ് രേഖപ്പെടുത്തുക</h3>
+      <input type="hidden" id="payPhone" />
+      <div id="payCustInfo" class="note" style="margin-bottom:8px;"></div>
+      <label style="font-size:12px; font-weight:700;">കിട്ടിയ തുക (₹):</label>
+      <input id="payAmount" type="number" min="1" step="any" placeholder="ഉദാ: 500" />
+      <label style="font-size:12px; font-weight:700; display:block; margin-top:8px;">കുറിപ്പ് (ഓപ്ഷണൽ):</label>
+      <input id="payNote" placeholder="ഉദാ: ക്യാഷ് / GPay" />
+      <div class="row" style="justify-content:flex-end; margin-top:12px;">
+        <button class="btn btn-dark" onclick="closePayModal()">റദ്ദാക്കുക</button>
+        <button class="btn btn-wa" onclick="savePayment()">സേവ് ചെയ്യുക</button>
       </div>
     </div>
   </div>
@@ -161,7 +253,7 @@
       <label style="font-size:12px; font-weight:700;">പേര്:</label>
       <input id="editName" placeholder="സാധനത്തിന്റെ പേര്" />
       <label style="font-size:12px; font-weight:700; display:block; margin-top:8px;">വില (₹):</label>
-      <input id="editPrice" type="number" placeholder="വില" />
+      <input id="editPrice" type="number" min="0" step="any" placeholder="വില" />
       <label style="font-size:12px; font-weight:700; display:block; margin-top:8px;">പുതിയ ഫോട്ടോ (മാറ്റണമെങ്കിൽ മാത്രം):</label>
       <input id="editImg" type="file" accept="image/*" />
       <div class="row" style="justify-content:flex-end; margin-top:12px;">
@@ -185,15 +277,33 @@
   </div>
 
   <script>
-    const DB_KEY = "ottokkaran_v3";
-    let state = JSON.parse(localStorage.getItem(DB_KEY) || localStorage.getItem("ottokkaran_v2") || JSON.stringify({
+    const DB_KEY = "ottokkaran_v6";
+    const DEFAULT_FB = "https://autokaran-78399-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const savedRaw = localStorage.getItem(DB_KEY) || localStorage.getItem("ottokkaran_v5") || localStorage.getItem("ottokkaran_v4");
+
+    let state = savedRaw ? JSON.parse(savedRaw) : {
       products: [],
       orders: [],
-      settings: { waNum: "919876543210", adminPass: "1234", fbUrl: "https://autokaran-78399-default-rtdb.asia-southeast1.firebasedatabase.app" }
-    }));
+      routes: [],
+      payments: {},
+      settings: { waNum: "919876543210", adminPass: "1234", fbUrl: DEFAULT_FB }
+    };
+    state.products = Array.isArray(state.products) ? state.products : [];
+    state.orders = Array.isArray(state.orders) ? state.orders : [];
+    state.routes = Array.isArray(state.routes) ? state.routes : [];
+    state.payments = (state.payments && typeof state.payments === "object") ? state.payments : {};
+    state.settings = Object.assign({ waNum: "919876543210", adminPass: "1234", fbUrl: DEFAULT_FB }, state.settings || {});
+
     let cart = [];
     let isAdmin = false;
-    let openCustPhones = {};
+    let openCustKeys = {};
+    let openLedgerKeys = {};
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
 
     function cleanFbUrl(url) { return (url || "").trim().replace(/\/+$/, ""); }
 
@@ -202,46 +312,62 @@
       const fb = cleanFbUrl(state.settings.fbUrl);
       if (syncRemote && fb) {
         try {
-          await fetch(`${fb}/ottokkaran.json`, {
+          const res = await fetch(`${fb}/ottokkaran.json`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               products: state.products,
               orders: state.orders,
-              adminPass: state.settings.adminPass
+              routes: state.routes,
+              payments: state.payments,
+              adminPass: state.settings.adminPass,
+              updatedAt: Date.now()
             })
           });
-        } catch (e) { console.warn("Cloud sync failed:", e); }
+          if (res.ok) {
+            shopSyncText.textContent = "ക്ലൗഡ് അപ്‌ഡേറ്റ് ആയി (" + new Date().toLocaleTimeString("ml-IN") + ")";
+          }
+        } catch (e) {
+          console.warn("Cloud sync failed:", e);
+          shopSyncText.textContent = "ഓഫ്‌ലൈൻ മോഡ് (ക്ലൗഡ് കണക്ട് ആയില്ല)";
+        }
       }
       renderAll();
     }
 
-    async function loadRemote() {
+    async function loadRemote(showAlert = false) {
       const fb = cleanFbUrl(state.settings.fbUrl);
       if (!fb) return;
       try {
-        const res = await fetch(`${fb}/ottokkaran.json`);
+        const res = await fetch(`${fb}/ottokkaran.json?t=${Date.now()}`);
         const data = await res.json();
         if (data) {
-          state.products = data.products || [];
-          state.orders = data.orders || [];
+          if (Array.isArray(data.products)) state.products = data.products;
+          if (Array.isArray(data.orders)) state.orders = data.orders;
+          if (Array.isArray(data.routes)) state.routes = data.routes;
+          if (data.payments && typeof data.payments === "object") state.payments = data.payments;
           if (data.adminPass) state.settings.adminPass = data.adminPass;
           localStorage.setItem(DB_KEY, JSON.stringify(state));
+          shopSyncText.textContent = "അപ്‌ഡേറ്റ് ചെയ്തത്: " + new Date().toLocaleTimeString("ml-IN");
           renderAll();
+          if (showAlert) alert("ഡാറ്റ റിഫ്രഷ് ചെയ്തു!");
         }
-      } catch (e) { console.warn("Cloud load failed:", e); }
+      } catch (e) {
+        console.warn("Cloud load failed:", e);
+        shopSyncText.textContent = "ലോക്കൽ ഡാറ്റ കാണിക്കുന്നു";
+      }
     }
 
-    function compressImage(file, maxW = 400, quality = 0.65) {
+    function compressImage(file, maxW = 420, quality = 0.65) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = e => {
           const img = new Image();
           img.onload = () => {
-            const scale = Math.min(1, maxW / img.width);
+            const scale = Math.min(1, maxW / (img.width || maxW));
             const canvas = document.createElement("canvas");
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
+            canvas.width = Math.max(1, img.width * scale);
+            canvas.height = Math.max(1, img.height * scale);
             canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
@@ -251,12 +377,13 @@
       });
     }
 
+    // PRODUCTS
     async function addProduct() {
       const baseName = pName.value.trim();
       const price = Number(pPrice.value);
       const files = Array.from(pImg.files || []);
-      if (!baseName || !price || files.length === 0) {
-        return alert("സാധനത്തിന്റെ പേര്, വില, കുറഞ്ഞത് ഒരു ഫോട്ടോ എന്നിവ നൽകുക.");
+      if (!baseName || Number.isNaN(price) || price < 0 || files.length === 0) {
+        return alert("സാധനത്തിന്റെ പേര്, ശരിയായ വില, കുറഞ്ഞത് ഒരു ഫോട്ടോ എന്നിവ നൽകുക.");
       }
       for (let i = 0; i < files.length; i++) {
         const img = await compressImage(files[i]);
@@ -278,18 +405,17 @@
       editModal.classList.remove("hidden");
     }
     function closeEdit() { editModal.classList.add("hidden"); }
+
     async function saveEditProduct() {
       const id = Number(editId.value);
       const p = state.products.find(x => x.id === id);
       if (!p) return;
       const newName = editName.value.trim();
       const newPrice = Number(editPrice.value);
-      if (!newName || !newPrice) return alert("പേരും വിലയും കൃത്യമായി നൽകുക.");
+      if (!newName || Number.isNaN(newPrice) || newPrice < 0) return alert("പേരും വിലയും കൃത്യമായി നൽകുക.");
       p.name = newName;
       p.price = newPrice;
-      if (editImg.files && editImg.files[0]) {
-        p.img = await compressImage(editImg.files[0]);
-      }
+      if (editImg.files && editImg.files[0]) p.img = await compressImage(editImg.files[0]);
       closeEdit();
       await saveState(true);
       alert("സാധനം അപ്‌ഡേറ്റ് ചെയ്തു!");
@@ -298,9 +424,43 @@
     async function deleteProduct(id) {
       if (!confirm("ഈ സാധനം നീക്കം ചെയ്യണോ?")) return;
       state.products = state.products.filter(p => p.id !== id);
+      cart = cart.filter(c => c.id !== id);
       await saveState(true);
     }
 
+    // ROUTES
+    async function addRoute() {
+      const day = rDay.value;
+      const area = rArea.value.trim();
+      const note = rNote.value.trim();
+      if (!area) return alert("ഏരിയ / സ്ഥലം നൽകുക.");
+      state.routes.push({ id: Date.now(), day, area, note });
+      rArea.value = rNote.value = "";
+      await saveState(true);
+    }
+
+    async function deleteRoute(id) {
+      if (!confirm("ഈ റൂട്ട് നീക്കം ചെയ്യണോ?")) return;
+      state.routes = state.routes.filter(r => r.id !== id);
+      await saveState(true);
+    }
+
+    function getRouteLabel(r) { return `${r.day} - ${r.area}`; }
+
+    function renderRouteDropdowns() {
+      const currentOrderFilter = orderRouteFilter.value;
+      const currentCartRoute = cRoute.value;
+      const options = state.routes.map(r => {
+        const lbl = getRouteLabel(r);
+        return `<option value="${escapeHtml(lbl)}">${escapeHtml(lbl)}${r.note ? " (" + escapeHtml(r.note) + ")" : ""}</option>`;
+      }).join("");
+      cRoute.innerHTML = `<option value="">റൂട്ട് / ദിവസം തിരഞ്ഞെടുക്കുക (ഓപ്ഷണൽ)</option>${options}`;
+      orderRouteFilter.innerHTML = `<option value="">എല്ലാ റൂട്ടുകളും / ഏരിയകളും</option>${options}`;
+      cRoute.value = currentCartRoute;
+      orderRouteFilter.value = currentOrderFilter;
+    }
+
+    // CART
     function addToCart(id) {
       const prod = state.products.find(p => p.id === id);
       if (!prod) return;
@@ -329,7 +489,7 @@
       cartItemsList.innerHTML = cart.map(c => `
         <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid #eee;">
           <div>
-            <div style="font-weight:700; font-size:13px;">${c.name}</div>
+            <div style="font-weight:700; font-size:13px;">${escapeHtml(c.name)}</div>
             <div style="font-size:11px; color:#475569;">₹${c.price} × ${c.qty} = ₹${c.price * c.qty}</div>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
@@ -338,17 +498,27 @@
             <button class="btn" style="padding:4px 8px;" onclick="changeQty(${c.id}, 1)">+</button>
           </div>
         </div>
-      `).join("") || "<p style='color:#64748b; font-size:13px;'>കാർട്ട് ശൂന്യമാണ്.</p>";
+      `).join("") || "<p style='color:#64748b; font-size:13px;'>കാർട്ടിൽ സാധനങ്ങൾ ഇല്ല (താഴെ ടൈപ്പ് ചെയ്ത് ഓർഡർ നൽകാം).</p>";
     }
 
-    function openCart() { cartModal.classList.remove("hidden"); updateCartUI(); }
+    function openCart(focusCustom = false) {
+      renderRouteDropdowns();
+      cartModal.classList.remove("hidden");
+      updateCartUI();
+      if (focusCustom) setTimeout(() => cCustomItems.focus(), 80);
+    }
     function closeCart() { cartModal.classList.add("hidden"); }
 
     async function placeOrder() {
-      if (cart.length === 0) return alert("ആദ്യം സാധനങ്ങൾ കാർട്ടിൽ ചേർക്കുക.");
+      const customItems = cCustomItems.value.trim();
+      if (cart.length === 0 && !customItems) {
+        return alert("കാർട്ടിൽ സാധനങ്ങൾ ചേർക്കുക അല്ലെങ്കിൽ വേണ്ട സാധനങ്ങൾ ടൈപ്പ് ചെയ്യുക.");
+      }
       const name = cName.value.trim();
       let phone = cPhone.value.replace(/\D/g, "");
+      if (phone.startsWith("0") && phone.length === 11) phone = "91" + phone.slice(1);
       if (phone.length === 10) phone = "91" + phone;
+      const route = cRoute.value || "";
       const addr = cAddr.value.trim();
       if (!name || phone.length < 10 || !addr) return alert("പേര്, WhatsApp നമ്പർ, സ്ഥലം എന്നിവ കൃത്യമായി നൽകുക.");
 
@@ -357,8 +527,10 @@
         id: Date.now(),
         customer: name,
         phone,
+        route,
         address: addr,
         items: cart.map(c => `${c.name} x${c.qty} (₹${c.price * c.qty})`),
+        customItems,
         total,
         status: "Pending",
         delivered: false,
@@ -368,12 +540,13 @@
       await saveState(true);
 
       cart = [];
-      cName.value = cPhone.value = cAddr.value = "";
+      cCustomItems.value = cName.value = cPhone.value = cAddr.value = cRoute.value = "";
       closeCart();
       updateCartUI();
       alert("നിങ്ങളുടെ ഓർഡർ വിജയകരമായി സേവ് ചെയ്തു!");
     }
 
+    // AUTH & TABS
     function toggleAdminAuth() {
       if (isAdmin) { logoutAdmin(); return; }
       loginPass.value = "";
@@ -406,12 +579,10 @@
     }
 
     function switchAdminTab(tab) {
-      tProducts.classList.toggle("active", tab === "products");
-      tOrders.classList.toggle("active", tab === "orders");
-      tSettings.classList.toggle("active", tab === "settings");
-      adminProducts.classList.toggle("hidden", tab !== "products");
-      adminOrders.classList.toggle("hidden", tab !== "orders");
-      adminSettings.classList.toggle("hidden", tab !== "settings");
+      ["products", "orders", "ledger", "routes", "settings"].forEach(t => {
+        document.getElementById("t" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("active", tab === t);
+        document.getElementById("admin" + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle("hidden", tab !== t);
+      });
     }
 
     async function saveSettings() {
@@ -421,40 +592,15 @@
       setAdminPass.value = "";
       await saveState(true);
       alert("സെറ്റിംഗ്സ് സേവ് ചെയ്തു!");
-      loadRemote();
+      loadRemote(false);
     }
 
-    function toggleCustCard(phone) {
-      openCustPhones[phone] = !openCustPhones[phone];
-      renderAdmin();
-    }
-
-    function buildOrderMessage(o) {
-      const itemText = (o.items || []).join(", ");
-      return `നമസ്കാരം ${o.customer}, ഓട്ടോക്കാരൻ വഴി നൽകിയ ഓർഡർ ഞങ്ങൾ സ്വീകരിച്ചിട്ടുണ്ട്.\nസാധനങ്ങൾ: ${itemText}\nആകെ തുക: ₹${o.total}\nസ്ഥലം: ${o.address}`;
-    }
-
-    async function copyOrderMessage(id) {
-      const o = state.orders.find(x => x.id === id);
-      if (!o) return;
-      const text = buildOrderMessage(o);
-      try {
-        await navigator.clipboard.writeText(text);
-        alert("മെസ്സേജ് കോപ്പി ചെയ്തു! ഇനി WhatsApp Business തുറന്ന് പേസ്റ്റ് ചെയ്യാം.");
-      } catch (e) {
-        prompt("മെസ്സേജ് കോപ്പി ചെയ്യുക:", text);
-      }
-    }
-
-    async function acceptAndWhatsApp(id) {
-      const o = state.orders.find(x => x.id === id);
-      if (!o) return;
-      o.status = "Accepted";
-      await saveState(true);
-      let phone = String(o.phone || "").replace(/\D/g, "");
+    // WHATSAPP HELPERS
+    function sendWhatsAppMessage(phoneRaw, messageText) {
+      let phone = String(phoneRaw || "").replace(/\D/g, "");
       if (phone.startsWith("0") && phone.length === 11) phone = "91" + phone.slice(1);
       if (phone.length === 10) phone = "91" + phone;
-      const msg = encodeURIComponent(buildOrderMessage(o));
+      const msg = encodeURIComponent(messageText);
       const waUrl = `https://wa.me/${phone}?text=${msg}`;
       const isAndroid = /Android/i.test(navigator.userAgent || "");
       if (isAndroid) {
@@ -465,6 +611,36 @@
       }
     }
 
+    function buildOrderMessage(o) {
+      const parts = [];
+      if (o.items && o.items.length) parts.push(`സാധനങ്ങൾ: ${o.items.join(", ")}`);
+      if (o.customItems) parts.push(`ടൈപ്പ് ചെയ്തവ: ${o.customItems}`);
+      const itemsLine = parts.join("\n") || "സാധനങ്ങൾ: -";
+      const routeLine = o.route ? `\nറൂട്ട്: ${o.route}` : "";
+      const totalLine = o.total > 0 ? `\nകാർട്ട് തുക: ₹${o.total}` : "\nതുക: പിന്നീട് അറിയിക്കാം";
+      return `നമസ്കാരം ${o.customer}, ഓട്ടോക്കാരൻ വഴി നൽകിയ ഓർഡർ ഞങ്ങൾ സ്വീകരിച്ചിട്ടുണ്ട്.\n${itemsLine}${totalLine}${routeLine}\nസ്ഥലം: ${o.address}`;
+    }
+
+    async function copyOrderMessage(id) {
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      const text = buildOrderMessage(o);
+      try {
+        await navigator.clipboard.writeText(text);
+        alert("മെസ്സേജ് കോപ്പി ചെയ്തു!");
+      } catch (e) {
+        prompt("മെസ്സേജ് കോപ്പി ചെയ്യുക:", text);
+      }
+    }
+
+    async function acceptAndWhatsApp(id) {
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      o.status = "Accepted";
+      await saveState(true);
+      sendWhatsAppMessage(o.phone, buildOrderMessage(o));
+    }
+
     async function toggleDelivered(id) {
       const o = state.orders.find(x => x.id === id);
       if (!o) return;
@@ -472,78 +648,187 @@
       await saveState(true);
     }
 
+    async function deleteOrder(id) {
+      if (!confirm("ഈ ഓർഡർ ഡിലീറ്റ് ചെയ്യണോ?")) return;
+      state.orders = state.orders.filter(x => x.id !== id);
+      await saveState(true);
+    }
+
+    // LEDGER & PAYMENTS
+    function getCustomerGroups() {
+      const groups = {};
+      state.orders.forEach(o => {
+        const key = String(o.phone || o.customer || "unknown");
+        if (!groups[key]) {
+          groups[key] = {
+            key,
+            customer: o.customer,
+            phone: o.phone,
+            address: o.address,
+            route: o.route || "",
+            totalAll: 0,
+            deliveredAmt: 0,
+            pending: 0,
+            orders: []
+          };
+        }
+        const amt = Number(o.total || 0);
+        groups[key].orders.push(o);
+        groups[key].totalAll += amt;
+        if (o.delivered) groups[key].deliveredAmt += amt;
+        if (o.status === "Pending") groups[key].pending++;
+        if (!groups[key].route && o.route) groups[key].route = o.route;
+      });
+      return groups;
+    }
+
+    function openPayModal(encodedKey) {
+      const key = decodeURIComponent(encodedKey);
+      const g = getCustomerGroups()[key];
+      if (!g) return;
+      const paidList = Array.isArray(state.payments[key]) ? state.payments[key] : [];
+      const paidSum = paidList.reduce((s, p) => s + Number(p.amount || 0), 0);
+      const balance = Math.max(0, g.totalAll - paidSum);
+      payPhone.value = key;
+      payCustInfo.innerHTML = `<b>${escapeHtml(g.customer)}</b> • ആകെ: ₹${g.totalAll} • കിട്ടിയത്: ₹${paidSum} • <b>ബാക്കി: ₹${balance}</b>`;
+      payAmount.value = balance > 0 ? balance : "";
+      payNote.value = "";
+      payModal.classList.remove("hidden");
+    }
+    function closePayModal() { payModal.classList.add("hidden"); }
+
+    async function savePayment() {
+      const key = payPhone.value;
+      const amt = Number(payAmount.value);
+      const note = payNote.value.trim();
+      if (!key || Number.isNaN(amt) || amt <= 0) return alert("ശരിയായ തുക നൽകുക.");
+      if (!Array.isArray(state.payments[key])) state.payments[key] = [];
+      state.payments[key].unshift({
+        id: Date.now(),
+        amount: amt,
+        note,
+        date: new Date().toLocaleString("ml-IN")
+      });
+      closePayModal();
+      await saveState(true);
+    }
+
+    async function deletePayment(encodedKey, payId) {
+      if (!confirm("ഈ പെയ്മെന്റ് എൻട്രി ഡിലീറ്റ് ചെയ്യണോ?")) return;
+      const key = decodeURIComponent(encodedKey);
+      if (!Array.isArray(state.payments[key])) return;
+      state.payments[key] = state.payments[key].filter(p => p.id !== payId);
+      await saveState(true);
+    }
+
+    function sendBalanceReminder(encodedKey) {
+      const key = decodeURIComponent(encodedKey);
+      const g = getCustomerGroups()[key];
+      if (!g) return;
+      const paidList = Array.isArray(state.payments[key]) ? state.payments[key] : [];
+      const paidSum = paidList.reduce((s, p) => s + Number(p.amount || 0), 0);
+      const balance = g.totalAll - paidSum;
+      const msg = `നമസ്കാരം ${g.customer}, ഓട്ടോക്കാരൻ കണക്ക് വിവരം:\nആകെ തുക: ₹${g.totalAll}\nതന്ന തുക: ₹${paidSum}\nബാക്കി നൽകാനുള്ളത്: ₹${balance}\nദയവായി സൗകര്യപ്പെടുമ്പോൾ അറിയിക്കുക. നന്ദി!`;
+      sendWhatsAppMessage(g.phone, msg);
+    }
+
+    function toggleCustCard(encodedKey) {
+      openCustKeys[encodedKey] = !openCustKeys[encodedKey];
+      renderAdminOrders();
+    }
+
+    function toggleLedgerCard(encodedKey) {
+      openLedgerKeys[encodedKey] = !openLedgerKeys[encodedKey];
+      renderLedger();
+    }
+
+    // RENDER FUNCTIONS
     function renderCatalog() {
       const q = (searchBox.value || "").toLowerCase().trim();
-      const filtered = state.products.filter(p => p.name.toLowerCase().includes(q));
+      const filtered = state.products.filter(p => String(p.name || "").toLowerCase().includes(q));
       catalog.innerHTML = filtered.map(p => `
         <div class="prod">
           <div>
-            <img src="${p.img}" alt="${p.name}" />
-            <div class="prod-title">${p.name}</div>
-            <div class="prod-price">₹${p.price}</div>
+            <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" />
+            <div class="prod-title">${escapeHtml(p.name)}</div>
+            <div class="prod-price">₹${Number(p.price || 0)}</div>
           </div>
-          <button class="btn" onclick="addToCart(${p.id})">+ കാർട്ട്</button>
+          <button class="btn" onclick="addToCart(${Number(p.id)})">+ കാർട്ട്</button>
         </div>
-      `).join("") || "<p style='color:#64748b; font-size:13px; grid-column:1/-1;'>സാധനങ്ങൾ ചേർത്തിട്ടില്ല.</p>";
+      `).join("") || "<p style='color:#64748b; font-size:13px; grid-column:1/-1;'>സാധനങ്ങൾ ചേർത്തിട്ടില്ല. മുകളിലെ '✍️ ടൈപ്പ് ചെയ്ത് ഓർഡർ' ബട്ടൺ ഉപയോഗിക്കാം.</p>";
     }
 
-    function renderAdmin() {
+    function renderAdminProducts() {
       adminProdList.innerHTML = state.products.map(p => `
         <div class="prod">
           <div>
-            <img src="${p.img}" alt="${p.name}" />
-            <div class="prod-title">${p.name}</div>
-            <div class="prod-price">₹${p.price}</div>
+            <img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" />
+            <div class="prod-title">${escapeHtml(p.name)}</div>
+            <div class="prod-price">₹${Number(p.price || 0)}</div>
           </div>
           <div class="prod-actions">
-            <button class="btn btn-edit" onclick="openEdit(${p.id})">Edit</button>
-            <button class="btn btn-danger" onclick="deleteProduct(${p.id})">Del</button>
+            <button class="btn btn-edit" onclick="openEdit(${Number(p.id)})">Edit</button>
+            <button class="btn btn-danger" onclick="deleteProduct(${Number(p.id)})">Del</button>
           </div>
         </div>
       `).join("") || "<p style='font-size:13px; grid-column:1/-1;'>സാധനങ്ങൾ ഇല്ല.</p>";
+    }
 
-      // Group orders by customer phone
-      const groups = {};
-      state.orders.forEach(o => {
-        const key = o.phone || o.customer;
-        if (!groups[key]) groups[key] = { customer: o.customer, phone: o.phone, address: o.address, totalAll: 0, pending: 0, orders: [] };
-        groups[key].orders.push(o);
-        groups[key].totalAll += Number(o.total || 0);
-        if (o.status === "Pending") groups[key].pending++;
+    function renderAdminOrders() {
+      const filterRoute = orderRouteFilter.value || "";
+      const groups = getCustomerGroups();
+      const custKeys = Object.keys(groups).filter(k => {
+        if (!filterRoute) return true;
+        return groups[k].orders.some(o => o.route === filterRoute);
       });
-
-      const custKeys = Object.keys(groups);
-      orderCount.textContent = custKeys.length;
+      orderCount.textContent = Object.keys(groups).length;
 
       ordersList.innerHTML = custKeys.map(key => {
         const g = groups[key];
-        const isOpen = !!openCustPhones[key];
+        const encodedKey = encodeURIComponent(key);
+        const isOpen = !!openCustKeys[encodedKey];
+        const paidList = Array.isArray(state.payments[key]) ? state.payments[key] : [];
+        const paidSum = paidList.reduce((s, p) => s + Number(p.amount || 0), 0);
+        const balance = g.totalAll - paidSum;
+        const ordersToShow = filterRoute ? g.orders.filter(o => o.route === filterRoute) : g.orders;
+
         return `
           <div class="cust-card">
-            <div class="cust-header" onclick="toggleCustCard('${key}')">
+            <div class="cust-header" onclick="toggleCustCard('${encodedKey}')">
               <div>
-                <div style="font-weight:800; font-size:14px;">👤 ${g.customer}</div>
-                <div style="font-size:11px; color:#64748b;">📞 ${g.phone} • ${g.orders.length} ഓർഡർ</div>
+                <div style="font-weight:800; font-size:14px;">👤 ${escapeHtml(g.customer)}</div>
+                <div style="font-size:11px; color:#64748b;">
+                  📞 ${escapeHtml(g.phone)} • ${ordersToShow.length} ഓർഡർ
+                  ${g.route ? ` • <span class="badge badge-route">${escapeHtml(g.route)}</span>` : ""}
+                </div>
               </div>
               <div style="text-align:right;">
                 <div style="font-weight:800; color:var(--primary); font-size:14px;">₹${g.totalAll}</div>
+                <div style="font-size:10px; color:${balance > 0 ? '#dc2626' : '#16a34a'}; font-weight:700;">ബാക്കി: ₹${balance}</div>
                 ${g.pending > 0 ? `<span class="badge badge-pending">${g.pending} Pending</span>` : `<span class="badge badge-accepted">All OK</span>`}
               </div>
             </div>
             <div class="cust-body ${isOpen ? '' : 'hidden'}">
-              <div style="font-size:11px; color:#475569; margin-bottom:6px;">📍 ${g.address}</div>
-              ${g.orders.map(o => `
+              <div style="font-size:11px; color:#475569; margin-bottom:6px;">📍 ${escapeHtml(g.address)}</div>
+              ${ordersToShow.map(o => `
                 <div class="order-item">
-                  <div style="display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:11px; color:#64748b;">${o.date}</span>
-                    <span class="badge ${o.status === 'Accepted' ? 'badge-accepted' : 'badge-pending'}">${o.status}</span>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <span style="font-size:11px; color:#64748b;">${escapeHtml(o.date)}</span>
+                    <div class="row" style="margin:0;">
+                      ${o.customItems ? `<span class="badge badge-custom">Custom Typed</span>` : ""}
+                      ${o.route ? `<span class="badge badge-route">${escapeHtml(o.route)}</span>` : ""}
+                      ${o.delivered ? `<span class="badge badge-del">Delivered</span>` : ""}
+                      <span class="badge ${o.status === 'Accepted' ? 'badge-accepted' : 'badge-pending'}">${escapeHtml(o.status)}</span>
+                    </div>
                   </div>
-                  <div style="font-size:12px; margin:4px 0;">${(o.items || []).join(", ")}</div>
-                  <div style="font-weight:700; font-size:13px; color:var(--primary); margin-bottom:6px;">തുക: ₹${o.total}</div>
+                  ${(o.items && o.items.length) ? `<div style="font-size:12px; margin:4px 0;"><b>കാർട്ട്:</b> ${escapeHtml(o.items.join(", "))}</div>` : ""}
+                  ${o.customItems ? `<div style="font-size:12px; margin:4px 0; color:#9a3412; background:#fff7ed; padding:6px 8px; border-radius:6px;"><b>✍️ ടൈപ്പ് ചെയ്തവ:</b> ${escapeHtml(o.customItems)}</div>` : ""}
+                  <div style="font-weight:700; font-size:13px; color:var(--primary); margin-bottom:6px;">കാർട്ട് തുക: ₹${Number(o.total || 0)}</div>
                   <div class="row">
-                    <button class="btn btn-wa" onclick="acceptAndWhatsApp(${o.id})">✅ സ്വീകരിക്കുക & WA Business</button>
-                    <button class="btn" style="background:#0284c7;" onclick="copyOrderMessage(${o.id})">📋 Copy</button>
-                    <button class="btn btn-dark" onclick="toggleDelivered(${o.id})">${o.delivered ? "✔️ കൊടുത്തു" : "കൊടുത്തതായി മാറ്റുക"}</button>
+                    <button class="btn btn-wa" onclick="acceptAndWhatsApp(${Number(o.id)})">✅ WA Business</button>
+                    <button class="btn btn-info" onclick="copyOrderMessage(${Number(o.id)})">📋 Copy</button>
+                    <button class="btn btn-dark" onclick="toggleDelivered(${Number(o.id)})">${o.delivered ? "✔️ കൊടുത്തു" : "കൊടുത്തതായി"}</button>
+                    <button class="btn btn-danger" onclick="deleteOrder(${Number(o.id)})">🗑️</button>
                   </div>
                 </div>
               `).join("")}
@@ -553,15 +838,96 @@
       }).join("") || "<p style='font-size:13px; color:#64748b;'>ഇതുവരെ ഓർഡറുകൾ ഇല്ല.</p>";
     }
 
+    function renderLedger() {
+      const groups = getCustomerGroups();
+      const q = (ledgerSearch.value || "").toLowerCase().trim();
+      let grandSales = 0, grandPaid = 0;
+
+      const list = Object.keys(groups).map(key => {
+        const g = groups[key];
+        const paidList = Array.isArray(state.payments[key]) ? state.payments[key] : [];
+        const paidSum = paidList.reduce((s, p) => s + Number(p.amount || 0), 0);
+        const balance = g.totalAll - paidSum;
+        grandSales += g.totalAll;
+        grandPaid += paidSum;
+        return { ...g, paidList, paidSum, balance };
+      }).filter(item => {
+        if (!q) return true;
+        return `${item.customer} ${item.phone} ${item.route} ${item.address}`.toLowerCase().includes(q);
+      });
+
+      lgTotalSales.textContent = grandSales;
+      lgTotalPaid.textContent = grandPaid;
+      lgTotalBalance.textContent = grandSales - grandPaid;
+
+      ledgerList.innerHTML = list.map(g => {
+        const encodedKey = encodeURIComponent(g.key);
+        const isOpen = !!openLedgerKeys[encodedKey];
+        return `
+          <div class="cust-card">
+            <div class="cust-header" onclick="toggleLedgerCard('${encodedKey}')">
+              <div>
+                <div style="font-weight:800; font-size:14px;">👤 ${escapeHtml(g.customer)}</div>
+                <div style="font-size:11px; color:#64748b;">
+                  📞 ${escapeHtml(g.phone)}
+                  ${g.route ? ` • ${escapeHtml(g.route)}` : ""}
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:11px; color:#475569;">ആകെ ₹${g.totalAll} | തന്നത് ₹${g.paidSum}</div>
+                <div style="font-weight:800; font-size:14px; color:${g.balance > 0 ? '#dc2626' : '#16a34a'};">
+                  ${g.balance > 0 ? `ബാക്കി: ₹${g.balance}` : "ക്ലിയർ ✓"}
+                </div>
+              </div>
+            </div>
+            <div class="cust-body ${isOpen ? '' : 'hidden'}">
+              <div class="row" style="margin-top:0; margin-bottom:8px;">
+                <button class="btn" onclick="openPayModal('${encodedKey}')">💰 + പണം ചേർക്കുക</button>
+                <button class="btn btn-wa" onclick="sendBalanceReminder('${encodedKey}')">📲 ബാക്കി റിമൈൻഡർ</button>
+              </div>
+              <div style="font-size:11px; font-weight:700; color:#475569; margin-top:6px;">പെയ്മെന്റ് ഹിസ്റ്ററി:</div>
+              ${g.paidList.length ? g.paidList.map(p => `
+                <div class="route-item" style="padding:6px 8px;">
+                  <div>
+                    <div style="font-weight:700; font-size:12px; color:#16a34a;">+ ₹${Number(p.amount)} ${p.note ? `(${escapeHtml(p.note)})` : ""}</div>
+                    <div style="font-size:10px; color:#64748b;">${escapeHtml(p.date)}</div>
+                  </div>
+                  <button class="btn btn-danger" style="padding:4px 7px; font-size:11px;" onclick="deletePayment('${encodedKey}', ${Number(p.id)})">🗑️</button>
+                </div>
+              `).join("") : "<div style='font-size:12px; color:#64748b; margin-top:4px;'>ഇതുവരെ പെയ്മെന്റ് ചേർത്തിട്ടില്ല.</div>"}
+            </div>
+          </div>
+        `;
+      }).join("") || "<p style='font-size:13px; color:#64748b;'>ലെഡ്ജർ വിവരങ്ങൾ ഇല്ല.</p>";
+    }
+
+    function renderRoutes() {
+      routesList.innerHTML = state.routes.map(r => `
+        <div class="route-item">
+          <div>
+            <div style="font-weight:800; font-size:13px;">${escapeHtml(r.day)} - ${escapeHtml(r.area)}</div>
+            ${r.note ? `<div style="font-size:11px; color:#64748b;">${escapeHtml(r.note)}</div>` : ""}
+          </div>
+          <button class="btn btn-danger" onclick="deleteRoute(${Number(r.id)})">🗑️</button>
+        </div>
+      `).join("") || "<p style='font-size:13px; color:#64748b;'>ഇതുവരെ റൂട്ടുകൾ ചേർത്തിട്ടില്ല.</p>";
+    }
+
     function renderAll() {
       renderCatalog();
-      renderAdmin();
+      renderAdminProducts();
+      renderRouteDropdowns();
+      renderAdminOrders();
+      renderLedger();
+      renderRoutes();
       updateCartUI();
     }
 
-    if (!state.settings.fbUrl) state.settings.fbUrl = "https://autokaran-78399-default-rtdb.asia-southeast1.firebasedatabase.app";
     renderAll();
-    loadRemote();
+    loadRemote(false);
+    setInterval(() => {
+      if (isAdmin) loadRemote(false);
+    }, 30000);
   </script>
 </body>
 </html>
