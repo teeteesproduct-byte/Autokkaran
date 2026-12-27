@@ -175,7 +175,7 @@
   <div id="loginModal" class="modal-bg hidden">
     <div class="modal">
       <h3 style="margin-top:0; font-size:16px;">🔐 അഡ്മിൻ ലോഗിൻ</h3>
-      <p style="font-size:12px; color:#475569; margin:4px 0 8px;">ഡിഫോൾട്ട് പാസ്‌വേഡ്: <b>1234</b></p>
+      <p style="font-size:12px; color:#475569; margin:4px 0 8px;">അഡ്മിൻ പാസ്‌വേഡ് നൽകുക.</p>
       <input id="loginPass" type="password" placeholder="പാസ്‌വേഡ് നൽകുക" />
       <div class="row" style="justify-content:flex-end; margin-top:10px;">
         <button class="btn btn-dark" onclick="closeLogin()">റദ്ദാക്കുക</button>
@@ -205,7 +205,11 @@
           await fetch(`${fb}/ottokkaran.json`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ products: state.products, orders: state.orders })
+            body: JSON.stringify({
+              products: state.products,
+              orders: state.orders,
+              adminPass: state.settings.adminPass
+            })
           });
         } catch (e) { console.warn("Cloud sync failed:", e); }
       }
@@ -221,6 +225,7 @@
         if (data) {
           state.products = data.products || [];
           state.orders = data.orders || [];
+          if (data.adminPass) state.settings.adminPass = data.adminPass;
           localStorage.setItem(DB_KEY, JSON.stringify(state));
           renderAll();
         }
@@ -376,7 +381,9 @@
     }
     function closeLogin() { loginModal.classList.add("hidden"); }
     function verifyAdmin() {
-      if (loginPass.value === state.settings.adminPass) {
+      const entered = (loginPass.value || "").trim();
+      const savedPass = state.settings.adminPass || "1234";
+      if (entered === savedPass) {
         isAdmin = true;
         closeLogin();
         shopView.classList.add("hidden");
@@ -407,12 +414,12 @@
       adminSettings.classList.toggle("hidden", tab !== "settings");
     }
 
-    function saveSettings() {
+    async function saveSettings() {
       state.settings.waNum = setWaNum.value.replace(/\D/g, "") || state.settings.waNum;
       if (setAdminPass.value.trim()) state.settings.adminPass = setAdminPass.value.trim();
       state.settings.fbUrl = cleanFbUrl(setFbUrl.value);
       setAdminPass.value = "";
-      localStorage.setItem(DB_KEY, JSON.stringify(state));
+      await saveState(true);
       alert("സെറ്റിംഗ്സ് സേവ് ചെയ്തു!");
       loadRemote();
     }
